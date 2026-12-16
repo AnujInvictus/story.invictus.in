@@ -6,23 +6,23 @@
 <title>Invictus story</title>
 <meta name="description" content="Work that keeps people safe: how a business is built, and where the law comes in. A career day talk by Anuj Sharma, Invictus Survival Sciences.">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..700&family=Public+Sans:wght@400;600;700&display=swap">
 <style>
 /* Layout: a fixed side menu of the 13 slides beside one 16:9 stage that scales to fit; the menu folds into a drawer on phones. */
 :root{
-  --bg:#f0f4ef; --panel:#ffffff; --ink:#19312c; --muted:#496655; --line:#ccd9d0;
-  --accent:#db6f2b; --active:#184c40; --active-ink:#ffffff; --hover:#eaf2eb; --logo-plate:transparent;
-  /* slide colours: one fixed look, the same in both themes */
-  --s-deep:#103d35; --s-light:#f0f4ef; --s-card:#ffffff; --s-ink:#19312c; --s-muted:#3f5650;
-  --s-tag:#447863; --s-orange:#db6f2b; --s-peach:#fca772; --s-mint:#c4e4d6; --s-pale:#e3eee8; --s-rule:#ccd9d0;
-  --font-body:Inter,"Segoe UI",Arial,sans-serif; --font-tag:"Courier New",monospace;
+  --bg:#efeae0; --panel:#fffdf8; --ink:#121a26; --muted:#46505e; --line:#d9d3c4;
+  --accent:#f2a516; --active:#121a26; --active-ink:#f7f4ec; --hover:#f3eee3; --logo-plate:transparent; --group:#9a5b00;
+  /* slide colours: the deck's look, the same in both themes */
+  --s-deep:#121a26; --s-light:#f7f4ec; --s-card:#fffdf8; --s-card-dark:#1d2a3d; --s-ink:#121a26; --s-muted:#46505e;
+  --s-pale:#c7cfda; --s-amber:#f2a516; --s-brown:#9a5b00; --s-rule:#d9d3c4; --s-rule-dark:#33435a; --s-source:#8c97a6;
+  --font-body:"Public Sans",Arial,sans-serif; --font-head:Oswald,"Arial Narrow",Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#0c201a; --panel:#13251c; --ink:#e3eee8; --muted:#9db5a8; --line:#27443a;
-  --accent:#fca772; --active:#c4e4d6; --active-ink:#0c201a; --hover:#1b3329; --logo-plate:#ffffff; color-scheme:dark } }
+  --bg:#0b111a; --panel:#121a26; --ink:#f7f4ec; --muted:#c7cfda; --line:#33435a;
+  --accent:#f2a516; --active:#f2a516; --active-ink:#121a26; --hover:#1d2a3d; --logo-plate:#ffffff; --group:#f2a516; color-scheme:dark } }
 :root[data-theme="dark"]{
-  --bg:#0c201a; --panel:#13251c; --ink:#e3eee8; --muted:#9db5a8; --line:#27443a;
-  --accent:#fca772; --active:#c4e4d6; --active-ink:#0c201a; --hover:#1b3329; --logo-plate:#ffffff; color-scheme:dark }
+  --bg:#0b111a; --panel:#121a26; --ink:#f7f4ec; --muted:#c7cfda; --line:#33435a;
+  --accent:#f2a516; --active:#f2a516; --active-ink:#121a26; --hover:#1d2a3d; --logo-plate:#ffffff; --group:#f2a516; color-scheme:dark }
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -42,7 +42,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 .brand img{display:block;width:100%;height:auto}
 .talk{font-size:15px;line-height:1.4;font-weight:700;margin:16px 0 2px;text-wrap:balance}
 .by{font-size:13.5px;color:var(--muted);margin:0 0 6px}
-.group{font:700 11.5px/1.5 var(--font-tag);letter-spacing:1.7px;text-transform:uppercase;color:var(--muted);margin:20px 0 6px}
+.group{font:700 11.5px/1.5 var(--font-body);letter-spacing:1.7px;text-transform:uppercase;color:var(--group);margin:20px 0 6px}
 .menu ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .menu li a{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border-radius:5px;font-size:14.5px;line-height:1.35;font-weight:600}
 .menu li a:hover{background:var(--hover)}
@@ -77,50 +77,52 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
   .only-desk{display:none}
 }
 
-/* ---------- slides: drawn on a fixed 1920 x 1080 canvas ---------- */
-.slide{position:absolute;inset:0;padding:128px;background:var(--s-light);color:var(--s-ink);display:flex;flex-direction:column}
-.slide.dark{background:var(--s-deep);color:#fff}
-.slide.accent{background:var(--s-peach)}
+/* ---------- slides: drawn on a fixed 1920 x 1080 canvas, in the deck's look ---------- */
+.slide{position:absolute;inset:0;padding:128px;background:var(--s-light);color:var(--s-ink);font-family:var(--font-body);display:flex;flex-direction:column}
+.slide.dark{background:var(--s-deep);color:var(--s-light)}
+.slide.accent{background:var(--s-amber);color:var(--s-ink)}
 .slide.between{justify-content:space-between}
-.slide p,.slide h1,.slide h2,.slide h3{margin:0}
-.slide h1{font-size:150px;line-height:1;letter-spacing:-.055em;font-weight:800}
-.slide h2{font-size:88px;line-height:1.06;letter-spacing:-.045em;font-weight:800}
-.slide h3{font-size:48px;line-height:1.15;letter-spacing:-.025em;font-weight:800}
-.slide h1 em{font-style:normal;font-weight:600;color:var(--s-peach)}
-.tag{display:flex;align-items:center;gap:20px;font:700 26px/1.4 var(--font-tag);letter-spacing:4px;text-transform:uppercase;color:var(--s-tag);margin-bottom:36px}
-.tag::before{content:"";width:46px;height:6px;background:var(--s-orange);flex:none}
-.dark .tag{color:var(--s-mint)} .dark .tag::before{background:var(--s-peach)}
-.accent .tag{color:var(--s-ink)} .accent .tag::before{background:var(--s-ink)}
-.lead{font-size:40px;line-height:1.4;color:var(--s-muted);margin-top:44px}
-.dark .lead{color:var(--s-pale)}
+.slide :where(p,h1,h2,h3){margin:0}
+.slide h1,.slide h2,.slide h3{font-family:var(--font-head);font-weight:600;letter-spacing:normal}
+.slide h1{font-size:150px;line-height:1.05}
+.slide h2{font-size:88px;line-height:1.1}
+.slide h3{font-size:48px;line-height:1.15}
+.slide h1 em{font-style:normal;font-weight:600;color:var(--s-amber)}
+.rule{width:160px;height:12px;background:var(--s-amber);margin-bottom:48px}
+.accent .rule{background:var(--s-ink)}
+.tag{font-size:26px;line-height:1.4;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--s-brown);margin-bottom:28px}
+.dark .tag{color:var(--s-amber)}
+.accent .tag{color:var(--s-ink)}
+.lead{font-size:40px;line-height:1.4;color:var(--s-muted);margin-top:36px}
+.dark .lead{color:var(--s-pale)} .accent .lead{color:var(--s-ink)}
 .meta{font-size:30px;line-height:1.45;color:var(--s-muted)}
 .dark .meta{color:var(--s-pale)} .accent .meta{color:var(--s-ink)}
-.cards{display:flex;gap:40px;margin-top:64px;flex:1;min-height:0}
-.card{flex:1;min-width:0;background:var(--s-card);border:2px solid var(--s-rule);border-top:8px solid var(--s-orange);border-radius:14px;padding:40px 38px}
-.dark .card{background:#184c40;border-color:#2a6355;border-top-color:var(--s-peach)}
-.card .k{font:700 24px/1.4 var(--font-tag);letter-spacing:3px;text-transform:uppercase;color:var(--s-orange);margin-bottom:18px}
-.dark .card .k{color:var(--s-peach)}
+.cards{display:flex;gap:40px;margin-top:72px;flex:1;min-height:0}
+.card{flex:1;min-width:0;background:var(--s-card);border-top:10px solid var(--s-amber);padding:44px 40px 48px}
+.dark .card{background:var(--s-card-dark)}
+.card .k{font-size:26px;line-height:1.4;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--s-brown);margin-bottom:20px}
+.dark .card .k{color:var(--s-amber)}
 .card .t{font-size:34px;line-height:1.4;color:var(--s-muted);margin-top:18px}
 .dark .card .t{color:var(--s-pale)}
-.stat{font-size:210px;line-height:1;font-weight:800;letter-spacing:-.05em;color:var(--s-peach);margin-top:64px}
+.stat{font-family:var(--font-head);font-size:200px;line-height:1;font-weight:700;color:var(--s-amber);margin-top:72px}
 .statnote{font-size:40px;line-height:1.35;color:var(--s-pale);max-width:1200px;margin-top:28px}
-.source{position:absolute;left:128px;bottom:64px;font-size:24px;color:#9fc2b3}
-.map{width:100%;border-collapse:collapse;margin-top:52px;font-size:40px;line-height:1.3}
-.map td{padding:21px 0;border-bottom:2px solid var(--s-rule);vertical-align:top}
-.map tr:first-child td{border-top:2px solid var(--s-rule)}
-.map .subj{width:30%;font-weight:800}
+.source{position:absolute;left:128px;bottom:64px;font-size:24px;color:var(--s-source)}
+.map{width:100%;border-collapse:collapse;margin-top:56px;font-size:40px;line-height:1.3;color:var(--s-ink)}
+.map td{padding:.35em .6em;border-bottom:1px solid var(--s-rule);vertical-align:top}
+.map tr:first-child td{border-top:1px solid var(--s-rule)}
+.map .subj{width:30%;font-weight:700}
 .map .use{color:var(--s-muted)}
-.cols{display:flex;gap:64px;margin-top:64px}
+.cols{display:flex;gap:64px;margin-top:72px}
 .col{flex:1;min-width:0}
-.col .k{font:700 24px/1.4 var(--font-tag);letter-spacing:3px;text-transform:uppercase;color:var(--s-orange);margin-bottom:14px}
+.col .k{font-size:26px;line-height:1.4;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--s-brown);margin-bottom:16px}
 .col .item{font-size:40px;line-height:1.35;color:var(--s-muted);padding:26px 0;border-top:2px solid var(--s-rule)}
 .spacer{flex:1}
-.story{display:flex;gap:32px;margin-top:52px;align-items:flex-start}
-.shot{width:392px;height:520px;object-fit:cover;border-radius:12px;max-width:none}
+.story{display:flex;gap:32px;margin-top:56px;align-items:flex-start}
+.shot{width:392px;height:520px;object-fit:cover;max-width:none}
 .quote{flex:1;min-width:0;padding-left:32px}
-.qtext{font-size:42px;line-height:1.4;color:#fff}
-.qtext b{font-weight:400;color:var(--s-peach)}
-.qby{font-size:26px;line-height:1.4;color:var(--s-pale);margin-top:44px}
+.qtext{font-size:40px;line-height:1.4;color:var(--s-light)}
+.qtext b{font-weight:400;color:var(--s-amber)}
+.qby{font-size:26px;line-height:1.4;color:var(--s-pale);margin-top:32px}
 </style>
 </head>
 <body>
@@ -165,8 +167,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 
           <section class="slide dark between" id="cover">
             <div>
+              <div class="rule"></div>
               <p class="tag">Career Day · Business and law</p>
-              <h1>Work that keeps <em>people safe</em></h1>
+              <h1>Work that keeps people safe</h1>
               <p class="lead">How a business is built, and where the law comes in</p>
             </div>
             <p class="meta"><b>Anuj Sharma</b> · Founder &amp; CEO, Invictus Survival Sciences<br>Live from New Delhi, India</p>
@@ -215,6 +218,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 
           <section class="slide accent between" id="question" hidden>
             <div>
+              <div class="rule"></div>
               <p class="tag">The question that decided it</p>
               <h1>Where can I add the most value?</h1>
             </div>
@@ -292,6 +296,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 
           <section class="slide dark between" id="advice" hidden>
             <div>
+              <div class="rule"></div>
               <p class="tag">To my 15-year-old self</p>
               <h1>Pick the problem, <em>not the job title.</em></h1>
             </div>
@@ -300,6 +305,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 
           <section class="slide between" id="close" hidden>
             <div>
+              <div class="rule"></div>
               <p class="tag">Thank you</p>
               <h1>Questions?</h1>
               <p class="lead">One habit from my job: wear your seat belt, in the back seat too.</p>
